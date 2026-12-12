@@ -1,0 +1,4 @@
+set -e
+cat core.js ancient.js middle.js modern.js rock.js antique.js silk.js manuscript.js prints.js screen.js atelier.js castB.js rider.js paint0.js paint1.js paint2.js paint3.js paint4.js paint5.js earlyAction.js midAction.js lateAction.js earlyMotion.js midMotion.js lateMotion.js link.js greetA.js greetB.js greetC.js greetD.js roadA.js roadB.js roadC.js shores.js pins.js atlas.js highway.js liftoff.js silver.js wash.js cave.js pottery.js porcelain.js flight.js suit.js lot.js mime.js engine.js > full.js
+node --check full.js
+python3 ../fonts/subset.py

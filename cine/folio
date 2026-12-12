@@ -1,0 +1,31 @@
+const parchment='#f6e9d0',earth='#211c19',linen='#ead9b8'
+const panels=canvas(1800,6400),card=canvas(600,552)
+ctx(panels)
+rect(0,0,1800,6400,earth)
+txt('鹈鹕骑车六千年',65,105,76,parchment,'Song','left')
+txt('三十幕造型图鉴',1736,112,32,linen,'Song','right')
+line([70,191,1730,191],'#ae7b47',2)
+const colorsFolio=['d7a26b','153561','ecc16d','c96638','853829','326964','e2be78','f4e1b4','baac78','ebe6d9','e5bc64','e3f2f3','d6ac75','276378','4b352b','f8ca77','97c7db','a7b26a','132f64','d4bf84','aa946c','76716c','e4b872','efe8da','ffd543','323443','513071','e7ecd6','f3e5cc','22183a']
+for(let z=0;z<30;z++){
+ setup(z);t=z===0?8.6:z===29?8.43:.31
+ let q=pos(i),a=T*(.119+z*8)
+ rideRef=staging({...q,edge:0,a,act:0,s:1,x:300,y:510},starts[z]+t)
+ ctx(card)
+ let base='#'+colorsFolio[z]
+ rect(0,0,600,552,base)
+ rect(0,0,600,552,rad(239,180,484,'#fffbe526','#fffbe504','#11081030'))
+ for(let j=0;j<2150;j++){
+  const x=mod(j*76.3137,600),y=mod(j*27.8911+j*j*91.97,552)
+  line([x,y,x+2+4*C(j),y+1],j%3?'#f9e4ac1e':'#09030313',1.1)
+ }
+ o(300,501,210,15,rad(300,501,196,'#14090455','#14080500'))
+ at(300,501+cycleBounce(a),0,i===12?.814:i===27?.89:.957,()=>novelBird(a,0,starts[z]+t))
+ if([1,17,18,26].includes(z))tone(card.data(),600,552,z,1)
+ ctx(panels)
+ const x=z%3*600,y=211+F(z/3)*617
+ g.drawImage(card,x+6,y,588,541)
+ txt(('0'+(z+1)).slice(-2),x+26,y+575,20,'#ce9c63','Thin','left')
+ txt(places[z],x+77,y+577,23,parchment,'Song','left',480)
+ panels.data()
+}
+fs.writeFileSync('../out/Silent-designs.jpg',panels.toBuffer('image/jpeg',92))

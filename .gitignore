@@ -1,0 +1,23 @@
+# Dependencies and native builds
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.node
+*.log
+.env
+.env.*
+.DS_Store
+
+# Generated scenes, sound stems and movies
+/out/
+/cine/full.js
+/cine/nickelodeon.js
+/cine/overview.js
+/cine/*.npy
+/cine/*.wav
+/work/*.wav
+*.mp4
+/fonts/*.otf
+/fonts/.subset-key
+/docs/*.jpg

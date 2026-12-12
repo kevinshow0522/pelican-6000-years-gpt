@@ -1,0 +1,2 @@
+set -e -o pipefail
+node --expose-gc full.js render "$1" "$2" 2>"$1.log" | ffmpeg -hide_banner -loglevel error -nostdin -f rawvideo -pixel_format rgba -video_size 1920x1080 -framerate 30 -i pipe: -map 0:v -c:v libx264 -threads 2 -crf 18 -preset veryfast -tune animation -g 90 -pix_fmt yuv420p -vf 'scale=out_color_matrix=bt709' -colorspace bt709 -color_trc bt709 -color_primaries bt709 -y "$1.mp4"

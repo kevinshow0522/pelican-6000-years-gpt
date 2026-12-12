@@ -1,0 +1,10 @@
+async function playShort(){
+ for(let j=0;j<288;j++){
+  let sec=206.4+j/30,m=camera(sec),bg=bgFor(21)
+  setup(21);t=j/30;seed=1021
+  nickelShot(sec,m,bg,true)
+  if(!process.stdout.write(world.data()))await new Promise(ok=>process.stdout.once("drain",ok))
+  if(!(j%60))console.error(j)
+ }
+}
+playShort()

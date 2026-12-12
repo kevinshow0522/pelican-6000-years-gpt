@@ -1,0 +1,19 @@
+{
+  "name": "pelican-6000-years-gpt",
+  "version": "1.1.0",
+  "private": true,
+  "description": "鹈鹕骑车六千年 · 二维程序动画与音乐合成 · gpt",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "scripts": {
+    "frame": "bash build.sh snap 56",
+    "film": "bash build.sh",
+    "finale": "bash build.sh finale",
+    "silent": "bash build.sh silent"
+  }
+}
